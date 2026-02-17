@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Data Visualization-II</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+        
+        <p>
+          In our previous class, we used Matplotlib to create visualizations and turn raw data into charts. It gave us full control, but building even a simple chart required multiple steps.
+<br>We had to:
+
+        </p>
+        <ul>
+            <li>Figure out colors manually</li>
+<li>Write lots of code for simple charts</li>
+
+        </ul>
+        <p>
+              Now imagine if you could create clearer, more <b>insightful</b> visualizations with less effort.
+<br>That’s exactly where <b style="color: blueviolet;">Seaborn</b> comes in.
+<br><b style="color: blueviolet;">Seaborn</b> is built on top of Matplotlib, but it is designed to make statistical patterns easier to see and interpret, not just display data.
+<br>If <b style="color: blueviolet;">Matplotlib</b> helps us draw charts, then <b style="color: blueviolet;">Seaborn</b> helps us discover insights.
+<br>Today, we’re going to level up from creating graphs to thinking like real <b>data analysts</b>.  
+        </p>
+    <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>What are we building today?</u></h2>
+       <p>
+           Today, we are going to step into the role of a <b>data detective</b>.
+<br>Instead of just creating charts, we will use <b style="color: blueviolet;">Seaborn</b> to investigate real questions and uncover patterns that are not obvious at first glance.
+<br>You will be working with a dataset called <b>student_gaming_habits.csv</b>, which contains information about 200 students aged 10–15. This dataset captures different aspects of their daily lives, including:
+       </p>
+       <ul>
+         <li>Gaming hours and favorite game genres</li>
+<li>Preferred platforms and multiplayer behavior</li>
+<li>Academic performance across subjects</li>
+<li>Sleep habits and physical activity</li>
+<li>Social connections</li>
+<li>Screen-time satisfaction</li>
+
+       </ul>
+       <br>
+       <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Building Visual Insights with Seaborn</u></h2>
+       
+       <p>
+          Now that we understand what Seaborn is and why it is valuable, the next step is to use it to explore data more effectively and uncover insights that may not be immediately visible.
+<br>We’ll start by importing three important libraries:
+
+       </p>
+       <ul>
+          <li><b style="color: blueviolet;">pandas:</b> It loads and organizes the CSV file into a DataFrame so we can work with it. We’ll import it and give it a short nickname <b>pd</b>.</li>
+
+<li><b style="color: blueviolet;">seaborn:</b> Our primary visualization library, designed specifically for statistical analysis and insight-driven graphics. We will import it and give it a short nickname <b>sns</b>. (Why <b>'sns'</b>? It's named after <b>Samuel Norman Seaborn</b>, a character from a TV show the creator of this library loved!)</li>
+
+<li><b style="color: blueviolet;">matplotlib.pyplot:</b> It will allow us to make minor adjustments, such as titles and labels, when needed. We’ll import it and give it the nickname <b>plt</b>.</li>
+<img width="40%" src="./images/Image_1.png" alt="">
+       </ul>
+
+       <br><p>
+        <b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Upload the CSV file to Google Colab</b>
+<br><b>Step 1:</b> Click the folder icon on the left sidebar
+<br><img width="40%" src="./images/Image_2.png" alt="">
+<br><br><b>Step 2:</b> Click the upload icon (upload to session storage)
+<br><img width="30%" src="./images/Image_3.jpg" alt="">
+
+<br><br><b>Step 3:</b> Select student_gaming_habits.csv from your computer and click on "Open"
+<br><img width="60%" src="./images/Image_4.png" alt="">
+ <br><br><b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Loading Our Dataset</b>
+<br>Now, let’s read the CSV file using the <b style="color: blueviolet;">read_csv()</b> function in the Pandas library.
+<br><img width="45%" src="./images/Image_5.png" alt="">
+<br><br>Let’s view the first few rows using the <b style="color: blueviolet;">head()</b> method.
+<br><img width="85%" src="./images/Image_6.png" alt="">
+
+
+<br><br><b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Preparing Our Visualization Environment</b>
+<br>Before creating visualizations, it is important to improve the overall appearance of our charts so they are easier to read and interpret.
+<br>For this, we will use the <b style="color: blueviolet;">set_theme()</b> function from the <b style="color: blueviolet;">Seaborn</b> library.
+<br><b style="color: blueviolet;">set_theme():</b> This function applies a predefined style to all future visualizations, making them look more structured and professional.
+<br><b style="color: rgb(43, 177, 43)"><u><i>Syntax:</i></u></b>
+<br>sns.set_theme(style=None)
+<br><b>style:</b> Defines the background style of the plots.
+<br>Common options include:
+
+       </p>
+       <ul>
+        <li><b>"whitegrid":</b> Adds a light grid in the background (best for readability)</li>
+<li><b>"darkgrid":</b> Dark background with grid lines</li>
+<li><b>"white":</b> Minimal style without grid</li>
+<li><b>"ticks":</b> Clean look with axis ticks</li>
+
+       </ul>
+       <p>
+        For this class, we will use <b>"whitegrid"</b> because it makes comparisons easier.
+<br>Let’s apply the theme.
+<br><img width="40%" src="./images/Image_7.png" alt="">
+<br>Once applied, this theme will automatically affect all the visualizations we create next.
+<br><br><b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Start Exploring the Data</b>
+<br>Now that our visualization environment is set, we are ready to move beyond setup and begin analyzing the dataset.
+<br>Instead of creating charts randomly, we will use visualizations to answer meaningful questions and uncover patterns hidden within the data.
+<br>Let’s begin with our first investigation.
+
+<br>
+<br><b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Investigation 1: Do Gaming Preferences Change With Age?</b>
+<br>To answer this, we need a visualization that shows <b>how many students prefer each genre</b> and allows us to compare age groups easily.
+<br><b style="color: rgb(167, 46, 185);">Choosing the Right Tool</b>
+<br>To understand how game preferences vary across ages, we need a visualization that clearly shows how many students fall into each category while allowing us to compare groups.
+<br>The most suitable tool for this is a <b style="color: blueviolet;">count plot</b>.
+
+<br><b style="color: blueviolet;">Count Plot:</b> It displays the frequency (number of occurrences) of each category in a dataset. Instead of manually calculating frequencies, Seaborn automatically counts the values and represents them as bars, making comparisons immediate and easy to interpret.
+<br>We will use the <b style="color: blueviolet;">countplot()</b> function of the Seaborn library to answer the question.
+<br><b style="color: blueviolet;"b>countplot():</b> Creates a bar chart representing the frequency(number of occurrences) of each category in a dataset.
+<br><b style="color: rgb(43, 177, 43)"><u><i>Syntax:</i></u></b>
+<br>sns.countplot(data, x, hue=None, palette=None)
+       </p>
+       <ul>
+        <li><b>data:</b> The DataFrame containing the dataset.</li>
+<li><b>x:</b> The categorical column shown on the x-axis (for example, favorite_game_genre).</li>
+<li><b>hue:</b> (Optional) Adds another categorical variable using color for comparison (for example, age).</li>
+<li><b>palette:</b> (Optional) Sets the color style of the plot.
+        <br>Seaborn provides several built-in options, such as:
+        <ul>
+                <li>'Set1', 'Set2', 'Set3': Best for categorical data</li>
+<li>'pastel': Softer colors</li>
+<li>'viridis', 'magma', 'plasma': Gradient palettes</li>
+
+        </ul>
+</li>   
+
+       </ul>
+       <p>
+        Let’s use a count plot to visualize the number of students who prefer each game genre and compare them across age groups.
+<br><img width="60%" src="./images/Image_8.png" alt="">
+
+
+<br><br><b style="color: rgb(218, 7, 7);font-size: 1.5rem;">What this code does:</b>
+
+       </p>
+       <ul>
+                <li><b>sns.countplot()</b> creates a bar chart showing how many students prefer each game genre.</li>
+<li>We used <b>favorite_game_genre</b> on the <b>x-axis</b>, so each bar represents a different genre from the dataset.</li>
+<li>We added <b>age</b> as the <b>hue</b> to separate the bars by age group, making it easier to compare how preferences vary across ages.</li>
+<li>The <b>Set2 palette</b> applies a soft, readable color scheme that helps distinguish the groups clearly without overwhelming the chart.</li>
+<li><b>plt.title()</b> displays <b>Game Genre Preferences by Age</b> at the top, so we immediately understand what the chart represents.</li>
+<li><b>plt.xlabel()</b> labels the <b>horizontal axis</b> as <b>Game Genre</b>, and <b>plt.ylabel()</b> labels the <b>vertical axis</b> as <b>Number of Students</b>, indicating that bar height represents a count.</li>
+<li><b>plt.show()</b> renders the final visualization.</li>
+       </ul>
+       <p>
+         <b>Output:</b>
+         <br><img width="40%" src="./images/Image_9.png" alt="">
+
+
+         <br><br>That top-left box is called the <b style="color: blueviolet;">Legend</b>.
+       </p>
+       <ul>
+           <li>The legend explains what each bar color represents.</li>
+<li>Here, each color corresponds to a different age group (10-15).</li>
+<li>It helps the reader compare age-wise preferences within the same game genre.</li>
+
+       </ul>
+       <p>
+         <b style="color: rgb(167, 46, 185);">
+                <u>Key Insights from the Visualization</u>:
+         </b>
+       </p>
+       <ul>
+               <li>Gaming preferences vary across age groups.</li>
+<li><b>Action</b> and <b>Adventure</b> genres are popular across most ages.</li>
+<li><b>Puzzle</b> and <b>Strategy</b> genres show age-specific preferences.</li>
+<li>No single genre dominates all age groups, indicating diverse interests.</li>
+
+       </ul>
+       <p>
+        <b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Investigation 2: Does Gaming Time Affect Academic Performance?</b>
+<br>Now that we've explored gaming preferences, let's investigate whether the amount of time spent gaming is related to academic success.
+<br>To answer this, we need to examine if there is a connection between two numerical variables: gaming hours and academic scores.
+<br><b style="color: rgb(167, 46, 185);">Choosing the Right Tool</b>
+<br>When we want to understand the relationship between two continuous numerical variables, a <b style="color: blueviolet;">regression plot</b> is the most effective choice.
+<br><b style="color: blueviolet;">Regression Plot:</b> It shows individual data points as a scatter plot and adds a trend line to help identify patterns. The trend line indicates whether the relationship is positive (both increase together), negative (one increases while the other decreases), or neutral (no clear pattern).
+<br>We will use the <b style="color: blueviolet;">regplot()</b> function of the Seaborn library to answer the question.
+<br><b style="color: blueviolet;">regplot():</b> Creates a scatter plot with an automatic regression (trend) line and confidence interval.
+<br><b style="color: rgb(43, 177, 43)"><u><i>Syntax:</i></u></b>
+<br>sns.regplot(data, x, y, scatter_kws=None)
+
+       </p>
+       <ul>
+        <li><b>data:</b> The DataFrame containing the dataset.</li>
+<li><b>x:</b> The column representing the independent variable (for example, gaming_hours_per_week).</li>
+<li><b>y:</b> The column representing the dependent variable (for example, math_score).</li>
+<li><b>scatter_kws:</b> (Optional) A dictionary to customize scatter plot appearance, such as transparency using {'alpha': 0.5}.</li>
+       </ul>
+       <p>
+        <b style="color: red;">What is alpha?</b> Alpha controls the transparency of data points:
+       </p>
+       <ul>
+        <li>alpha=1.0 means completely solid dots</li>
+<li>alpha=0.5 means semi-transparent dots</li>
+<li>alpha=0.0 means invisible dots</li>
+
+       </ul>
+       <p>
+        Semi-transparent dots are helpful when many points overlap — it lets us see all of them instead of just the top layer.
+       </p>
+
+       <p>
+         <b>Creating the Visualization</b>
+<br>Let's create a regression plot to see if there's a relationship between gaming hours and math performance.
+<br><img width="60%" src="./images/Image_10.png" alt="">
+<br><br><b style="color: rgb(218, 7, 7);font-size: 1.5rem;">What this code does:</b>
+
+       </p>
+       <ul>
+        <li><b>sns.regplot()</b> creates both a scatter plot (showing individual students as dots) and a regression line (showing the overall trend).</li>
+<li>We used <b>gaming_hours_per_week</b> on the <b>x-axis</b> because we want to see if gaming time might influence performance.</li>
+<li>We used <b>math_score</b> on the <b>y-axis</b> to measure academic performance.</li>
+<li>The <b>scatter_kws={'alpha':0.5}</b> makes dots semi-transparent, allowing us to see overlapping data points more clearly.</li>
+<li>The shaded area around the trend line represents the confidence interval — it shows the range where we're confident the true relationship lies.</li>
+<li><b>plt.title()</b>, <b>plt.xlabel()</b>, and <b>plt.ylabel()</b> add clear labels so anyone reading the chart immediately understands what it represents.</li>
+<li><b>plt.show()</b> displays the final visualization.</li>
+       </ul>
+       <p>
+        <b>Output:</b>
+<br><img width="40%" src="./images/Image_11.png" alt="">
+       </p>
+
+       <p>
+        <b style="color: rgb(167, 46, 185);">
+                <u>Key Insights from the Visualization</u>
+        </b>
+       </p>
+       <ul>
+                <li>An <b>upward</b> trend line indicates a <b>positive</b> relationship, a <b>downward</b> line indicates a negative relationship, and a <b>flat</b> line suggests little to no relationship. In this graph, the trend line slopes <b>slightly downward</b>, showing a weak negative relationship between <b>gaming hours</b> and <b>math scores</b>.</li>
+<li>Data points are widely scattered, showing that gaming hours alone do <b>not strongly predict</b> performance.</li>
+<li>The <b>confidence interval</b> (shaded region around the trend line) shows how certain the estimated relationship is. Narrower means more confidence, wider means less. In this graph, the confidence interval is relatively wide, suggesting low certainty in the relationship between gaming hours and math scores.</li>
+<li>Points <b>close</b> to the trend line show a <b>stronger</b> relationship, while widely scattered points indicate a weak one.</li>
+<li>Overall, gaming hours alone do not fully explain academic performance, as individual outcomes vary.</li>
+
+       </ul>
+
+       <p>
+        <b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Investigation 3: Do Certain Game Genres Improve Problem-Solving Skills?</b>
+<br>We've looked at gaming preferences and time spent gaming. Now let's investigate whether the type of game students prefer relates to their problem-solving abilities.
+<br>This question requires us to compare average scores across different categories while also considering gender differences.
+<br><b style="color: rgb(167, 46, 185);">Choosing the Right Tool</b>
+<br>When we want to compare average values across categories, a <b style="color: blueviolet;">bar plot</b> is the most effective visualization.
+<br><b style="color: blueviolet;">Bar Plot:</b> It displays the average (mean) value for each category as a bar, with error bars showing how confident we can be about that average. Seaborn automatically calculates these statistics, so we don't have to do it manually.
+<br>We will use the <b style="color: blueviolet;">barplot()</b> function of the Seaborn library to answer the question.
+<br><b style="color: blueviolet;">barplot():</b> Creates a bar chart showing the average value for each category, with confidence intervals displayed as error bars.
+<br><b style="color: rgb(43, 177, 43)"><u><i>Syntax:</i></u></b>
+<br>sns.barplot(data, x, y, hue=None, palette=None)
+
+       </p>
+       <ul>
+        <li><b>data:</b> The DataFrame containing the dataset.</li>
+<li><b>x:</b> The categorical column shown on the x-axis (for example, favorite_game_genre).</li>
+<li><b>y:</b> The numerical column to average (for example, problem_solving_score).</li>
+<li><b>hue:</b> (Optional) Adds another categorical variable for comparison using different colors (for example, gender).</li>
+<li><b>palette:</b> (Optional) Sets the color scheme.</li>
+       </ul>
+       <p>
+         Let's create a bar plot to compare average problem-solving scores across game genres and see if patterns differ by gender.
+<br><img width="70%" src="./images/Image_12.png" alt="">
+<br><br><b style="color: rgb(218, 7, 7);font-size: 1.5rem;">What this code does:</b>
+       </p>
+       <ul>
+         <li><b>sns.barplot()</b> creates bars showing the average problem-solving score for each game genre.</li>
+<li>We used <b>favorite_game_genre</b> on the <b>x-axis</b> to separate students by the games they prefer.</li>
+<li>We used <b>problem_solving_score</b> on the <b>y-axis</b>, and Seaborn automatically calculated the average for each genre.</li>
+<li>Adding <b>hue='gender'</b> splits each genre into multiple bars — one for each gender — allowing us to see if patterns differ between groups.</li>
+<li>The <b>Set3</b> palette provides distinct, professional colors that make it easy to distinguish between genders.</li>
+<li>The black lines on top of each bar are confidence intervals, showing how reliable each average is.</li>
+<li><b>plt.xticks(rotation=45)</b> rotates genre names to prevent them from overlapping.</li>
+<li><b>plt.title()</b>, <b>plt.xlabel()</b>, and <b>plt.ylabel()</b> clearly label what the chart represents.</li>
+<li><b>plt.show()</b> displays the visualization.</li>
+       </ul>
+       <p>
+        <b>Output:</b>
+        <br><img width="40%" src="./images/Image_13.png" alt="">
+       </p>
+       <p>
+        <br><b style="color: red;">What are the black lines on top of the bars?</b>
+<br>Those are <b>error bars</b> (also called confidence intervals). They show how confident we can be about the average:
+       </p>
+       <ul>
+         <li>Short error bars mean we're very confident the true average is close to what we calculated</li>
+<li>Long error bars mean there's more variation in the data, so we're less certain</li>
+       </ul>
+       <p>
+        <b style="color: rgb(167, 46, 185);"><u>Key Insights from the Visualization</u></b>
+       </p>
+       <ul>
+            <li><b>Comparing Across Genres:</b>
+<br>By looking at the height of the bars, we can see which game genres are associated with higher average problem-solving scores. Some genres, like Strategy and Puzzle, might show higher averages, suggesting that the mental challenges in these games could align with the skills measured in problem-solving tests.
+<br>However, Action games might also show decent scores, reminding us that different games exercise different cognitive abilities — reaction time, decision-making under pressure, and spatial reasoning all contribute to problem-solving in different ways.</li>
+<li><b>Comparing Across Genders:</b>
+<br>The side-by-side bars let us see if patterns hold true for all genders or if preferences and outcomes differ. If one gender shows consistently higher scores across all genres, it might suggest other factors beyond gaming are influencing performance. If patterns vary by genre, it could mean different game types appeal to and benefit different groups in unique ways.</li>
+<li><b>Understanding the Error Bars:</b>
+<br>Genres with small error bars indicate that most students in that group scored similarly, making the average very reliable. Genres with large error bars show more variation — some students scored high, others low — meaning the average is less representative of the whole group.</li>
+
+       </ul>
+       <p>
+        This visualization helps us understand that it's not just about how much you game, but what you play and how it aligns with the skills you're trying to develop.
+       </p>
+
+       <p>
+        <b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Investigation 4: How Does Multiplayer Gaming Affect Social Skills?</b>
+<br>Gaming is often stereotyped as isolating, but multiplayer games require communication, teamwork, and social interaction. Let's investigate whether students who play multiplayer games actually have different social skills scores than those who play alone.
+<br>This investigation compares a categorical variable (whether students play multiplayer) with a numerical outcome (social skills scores).
+<br><b style="color: rgb(167, 46, 185);">Choosing the Right Tool</b>
+<br>We've already used bar plots to compare averages, but sometimes we need more than just the average — we need to see the full distribution of data, including the spread, the middle value, and any unusual outliers.
+<br>For this, we use a <b style="color: blueviolet;">box plot</b>.
+<br><b style="color: blueviolet;">Box Plot:</b> It shows the full distribution of data across categories. Instead of just displaying the average, it reveals the median (middle value), the range where most data falls (the box), the full range (the whiskers), and any extreme outliers (dots beyond the whiskers).
+<br>We will use the <b style="color: blueviolet;">boxplot()</b> function of the Seaborn library to answer the question.
+<br><b style="color: blueviolet;">boxplot():</b> Creates a box-and-whisker plot showing the distribution of numerical data across different categories.
+<br><b style="color: rgb(43, 177, 43)"><u><i>Syntax:</i></u></b>
+<br>sns.boxplot(data, x, y, palette=None)
+
+       </p>
+
+       <ul>
+        <li><b>data:</b> The DataFrame containing the dataset.</li>
+<li><b>x:</b> The categorical column shown on the x-axis (for example, plays_multiplayer).</li>
+<li><b>y:</b> The numerical column to analyze (for example, social_skills_score).</li>
+<li><b>palette:</b> (Optional) Sets the color scheme.</li>
+       </ul>
+
+       <p>
+        <b>Creating the Visualization</b>
+<br>Let's create a box plot to compare social skills scores between multiplayer and solo gamers.
+<br><img width="70%" src="./images/Image_14.png" alt="">
+<br>
+<br><b style="color: rgb(218, 7, 7);font-size: 1.5rem;">What this code does:</b>
+
+       </p>
+
+       <ul>
+        <li><b>sns.boxplot()</b> creates a box plot showing the full distribution of social skills scores.</li>
+<li>We used <b>plays_multiplayer</b> on the <b>x-axis</b> to separate students into two groups: those who play multiplayer games (Yes) and those who don't (No).</li>
+<li>We used <b>social_skills_score</b> on the <b>y-axis</b> to measure the outcome we're interested in.</li>
+<li>The <b>pastel</b> palette provides soft, easy-to-read colors that don't distract from the data.</li>
+<li><b>plt.title()</b>, <b>plt.xlabel()</b>, and <b>plt.ylabel()</b> clearly label the visualization.</li>
+<li><b>plt.show()</b> displays the plot.</li>
+       </ul>
+       <p>
+        <b>Output:</b>
+        <br><br><img width="40%" src="./images/Image_15.png" alt="">
+       </p>
+
+       <br><p>
+        <b style="color: red;">How to read a box plot:</b>
+       </p>
+       <ul>
+        <li><b>The Box (Interquartile Range, IQR):</b> Represents the middle 50% of the data, ranging from the lower quartile (Q1) to the upper quartile (Q3).
+<br><i>Significance:</i> Shows where most values lie and allows easy comparison of data spread between groups.</li>
+<br><li><b>Q1 (Lower Quartile):</b> The value below which 25% of the data falls.
+<br><i>Significance:</i> Indicates the lower boundary of typical values.</li>
+<br><li><b>Q3 (Upper Quartile):</b> The value below which 75% of the data falls.
+<br><i>Significance:</i> Indicates the upper boundary of typical values.</li>
+<br><li><b>The Line Inside the Box (Median):</b> Shows the middle value when all scores are arranged in order.
+<br><i>Significance:</i> Represents the central tendency and is not affected by extreme values.</li>
+<br><li><b>The Whiskers:</b> Extend from the box to show the range of typical values.
+<br><i>Significance:</i> Help identify how far the data usually spreads.</li>
+<br><li><b>Dots Beyond the Whiskers (Outliers):</b> Represent values that are very different from most others.
+<br><i>Significance:</i> Highlight unusual observations that may need special attention or explanation.</li>
+<img width="40%" src="./images/Image_16.png" alt="">
+       </ul>
+
+       <p>
+        <b style="color: rgb(167, 46, 185);"><u>Key Insights from the Visualization</u></b>
+       </p>
+       <ul>
+        <li>A box plot shows the distribution of scores using the median (center line), spread (box), and range (whiskers).</li>
+<li>Students who play multiplayer games have a <b>higher median social skills score</b> than those who do not.</li>
+<li>The multiplayer group also shows a <b>slightly wider spread</b>, indicating more variation in social skills.</li>
+<li>Overall, the graph suggests that playing multiplayer games is <b>associated with higher social skills</b>, though individual differences still exist.</li>
+       </ul>
+       <p>
+        <b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Investigation 5: How Are Gaming Hours Actually Distributed?</b>
+<br>We've compared averages and looked at box plots, but there's another way to understand how data is spread out — by looking at its shape and distribution pattern.
+<br>What if we could see the complete shape of the data? Are most students gaming around the same amount, or is it all over the place?
+<br><b style="color: rgb(167, 46, 185);">Choosing the Right Tool</b>
+<br>When we want to see the complete shape and pattern of how numerical data is distributed, we use a <b style="color: blueviolet;">distribution plot</b> (also called a histogram with a smooth curve).
+<br><b style="color: blueviolet;">Distribution Plot:</b> It shows how frequently different values occur in the data. Think of it like stacking students into groups based on their gaming hours, then drawing a smooth curve over those stacks to see the overall pattern.
+<br>We will use the <b style="color: blueviolet;">histplot()</b> function of the Seaborn library to answer the question.
+<br><b style="color: blueviolet;">histplot():</b> Creates a histogram showing the frequency distribution of a numerical variable, optionally with a smooth curve (KDE - Kernel Density Estimate) overlay.
+<br><b style="color: rgb(43, 177, 43)"><u><i>Syntax:</i></u></b>
+<br>sns.histplot(data, x, hue=None, kde=None, bins=None)
+       </p>
+       <ul>
+        <li><b>data:</b> The DataFrame containing the dataset.</li>
+<li><b>x:</b> The numerical column to analyze (for example, gaming_hours_per_week).</li>
+<li><b>hue:</b> (Optional) Splits the distribution by another categorical variable (for example, gender).</li>
+<li><b>kde:</b> If True, adds a smooth curve showing the distribution pattern.</li>
+<li><b>bins:</b> Number of bars to group the data into (default is automatic).</li>
+       </ul>
+       <p>
+        <b style="color: red;">What is KDE?</b> KDE (Kernel Density Estimate) is a smooth curve that shows the distribution pattern. Instead of choppy bars, it gives us a flowing line that makes patterns easier to see.
+
+        <br>Let's create a distribution plot to see the shape of gaming hours across all students.
+<br><img width="70%" src="./images/Image_17.png" alt="">
+<br>
+<br><b style="color: rgb(218, 7, 7);font-size: 1.5rem;">What this code does:</b>
+
+       </p>
+       <ul>
+        <li><b>sns.histplot()</b> creates a histogram showing the frequency distribution of gaming hours.</li>
+<li>We used <b>gaming_hours_per_week</b> on the x-axis to see how students are distributed across different gaming times.</li>
+<li><b>kde=True</b> adds a smooth curve that shows the overall distribution pattern more clearly than bars alone.</li>
+<li><b>bins=15</b> divides the data into 15 groups, giving us enough detail without making the chart too cluttered.</li>
+<li>The height of each bar shows how many students fall into that gaming hour range.</li>
+<li>The smooth curve helps us see if the distribution is symmetric, skewed, or has multiple peaks.</li>
+<li><b>plt.title()</b>, <b>plt.xlabel()</b>, and <b>plt.ylabel()</b> clearly label the visualization.</li>
+<li><b>plt.show()</b> displays the plot.</li>
+       </ul>
+       <p>
+        <b>Output:</b>
+        <br><br><img width="40%" src="./images/Image_18.png" alt="">
+       </p>
+
+       <p>
+        <b style="color: rgb(167, 46, 185);"><u>Key Insights from the Visualization</u></b>
+       </p>
+       <ul>
+         <li>The distribution shows that gaming hours are spread across a wide range, indicating varied gaming habits among students.</li>
+<li>Most students spend a <b>moderate number of hours per week</b> gaming, as seen from the higher bars in the mid-range.</li>
+<li>The smooth density curve suggests <b>multiple peaks</b>, indicating more than one common gaming pattern.</li>
+       </ul>
+
+       <p>
+        <b>Finding Where Students Cluster:</b>
+<br>The highest bars or the peak of the KDE curve show where most students fall. In our data, you might see students fairly spread out across the range rather than clustering tightly around one "typical" amount - this tells us gaming habits are diverse!
+<b>Seeing the Spread:</b>
+       </p>
+       <ul>
+        <li>A <b>narrow distribution</b> (bars clustered together) means most students game similar amounts</li>
+<li>A <b>wide distribution</b> (bars spread out) means gaming habits vary greatly - and that's what we see here! Some students game just 2-5 hours per week, while others game 20+ hours.</li>
+       </ul>
+
+       <p>
+        <b>What This Tells Us:</b>
+<br>Unlike height or test scores, which often cluster around an average, gaming hours show more variety. There isn't one "normal" amount - students have very different gaming habits based on their interests, schedules, and preferences. This diversity is important to recognize rather than assume everyone should game the same amount.
+
+       </p>
+
+       <p>
+        <b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Investigation 6: The Complete Picture — How Everything Connects</b>
+<br>So far, we've looked at individual relationships: age and genre, gaming hours and math scores, genre and problem-solving, multiplayer and social skills. But what if we want to see how ALL the variables relate to each other at once?
+<br>This is where we need a visualization that can handle many variables simultaneously and show us the big picture.
+<br><b style="color: rgb(167, 46, 185);">Choosing the Right Tool</b>
+<br>When we want to understand how multiple variables relate to each other all at once, we use a <b style="color: blueviolet;">correlation heatmap</b>.
+<br><b style="color: blueviolet;">Correlation Heatmap:</b> It displays the strength and direction of relationships between multiple numerical variables using colors. Instead of looking at pairs one by one, we can see all relationships in a single visualization.
+<br><b style="color: red;">What is correlation?</b>
+<br>Correlation is a number between -1 and +1 that describes how two variables relate:
+
+       </p>
+       <ul>
+        <li><b>+1.0</b> = Perfect positive correlation (when one goes up, the other always goes up)</li>
+<li><b>0.0</b> = No correlation (no pattern at all)</li>
+<li><b>-1.0</b> = Perfect negative correlation (when one goes up, the other always goes down)</li>
+       </ul>
+
+       <p>
+        We will use the <b style="color: blueviolet;">heatmap()</b> function of the Seaborn library to visualize correlations.
+<br><b style="color: blueviolet;">heatmap():</b> Creates a color-coded grid showing correlation values between variables.
+<br><b style="color: rgb(43, 177, 43)"><u><i>Syntax:</i></u></b>
+<br>sns.heatmap(data, annot=None, cmap=None, center=None, square=None, linewidths=None, fmt=None)
+
+       </p>
+       <ul>
+        <li><b>data:</b> A correlation matrix (calculated using pandas .corr() method).</li>
+<li><b>annot:</b> If True, displays the correlation numbers inside each cell.</li>
+<li><b>cmap:</b> Sets the color scheme (for example, 'coolwarm' for red-to-blue gradient).</li>
+<li><b>center:</b> The value that should be the neutral color (usually 0 for correlations).</li>
+<li><b>square:</b> If True, makes cells square-shaped for better readability.</li>
+<li><b>linewidths:</b> Width of lines separating cells.</li>
+<li><b>fmt:</b> Format for displaying numbers (for example, '.2f' for two decimal places).</li>
+       </ul>
+
+       <p>
+         <b>Creating a heatmap requires two steps:</b>
+<br><b>Step 1:</b> Calculate the correlation matrix using pandas 
+<br><b>Step 2:</b> Visualize it using Seaborn's heatmap function
+<br>Let's do this step by step.
+<br><b>Step 1: Select only the numerical columns we want to analyze</b>
+<br><img width="60%" src="./images/Image_19.png" alt="">
+       </p>
+       <ul>
+        <li>We created a list of numerical columns we want to analyze.</li>
+<li>We selected only those columns from the main dataset using <b>df[numeric_cols]</b>.</li>
+<li>We used <b style="color: blueviolet;">.corr()</b> to calculate how each variable correlates with every other variable, creating a correlation matrix.</li>
+<img width="85%" src="./images/Image_20.png" alt="">
+       </ul>
+       <p>
+        In the <b>correlation_matrix</b> variable, each cell represents the correlation between a pair of numerical columns.
+<br><br><b>Step 2: Create the heatmap</b>
+<br><img width="55%" src="./images/Image_21.png" alt="">
+
+       </p>
+       <ul>
+        <li><b>sns.heatmap()</b> takes the correlation matrix and turns it into a color-coded grid.</li>
+<li><b>annot=True</b> displays the actual correlation numbers inside each cell so we can see exact values.</li>
+<li><b>cmap='coolwarm'</b> uses a red-to-blue color scheme where:
+<ul>
+        <li>🔴 Red = positive correlations (variables move together)</li>
+<li>⚪ White = no correlation (no relationship)</li>
+<li>🔵 Blue = negative correlations (variables move in opposite directions)</li>
+</ul></li>
+<li><b>center=0</b> ensures that white appears at zero correlation.</li>
+<li><b>square=True</b> makes each cell square-shaped for visual clarity.</li>
+<li><b>linewidths=1</b> adds thin lines between cells to separate them.</li>
+<li><b>fmt='.2f'</b> shows correlation values with two decimal places.</li>
+<li><b>plt.title()</b> labels the visualization clearly.</li>
+<li><b>plt.show()</b> displays the final heatmap.</li>
+       </ul>
+
+       <p>
+        <b>Output</b>
+        <br><br><img width="60%" src="./images/Image_22.png" alt="">
+       </p>
+
+       <p>
+        <b style="color: red;">
+                How to Read the Heatmap:
+        </b>
+       </p>
+
+       <ol style="font-size: 1.4rem;">
+        <li><b>Find two variables you're interested in</b> — for example, gaming_hours_per_week and math_score</li>
+<li><b>Locate where their row and column intersect</b>
+<br><img width="60%" src="./images/Image_23.png" alt=""></li>
+
+<li><b>Read the color and number:</b>
+        <ul>
+                <li><b>Dark red (close to +1.0)</b> means strong positive correlation</li>
+<li><b>Light red (around +0.3 to +0.7)</b> means weak to moderate positive correlation</li>
+<li><b>White (around 0.0)</b> means no relationship</li>
+<li><b>Light blue (around -0.3 to -0.7)</b> means weak to moderate negative correlation</li>
+<li><b>Dark blue (close to -1.0)</b> means strong negative correlation</li>
+        </ul>
+</li>
+
+       </ol>
+
+       <br><p>
+        <b style="color: rgb(167, 46, 185);">Patterns to Look For:</b>
+<br><b>Academic Scores Clustering:</b> If math_score, reading_score, creativity_score, and problem_solving_score all show strong positive correlations with each other (dark red cells), it suggests that students who do well in one area tend to do well in others. This makes sense — general intelligence, study habits, and motivation affect multiple subjects.
+<br><b>Gaming Hours and Outcomes:</b> Look at the row or column for gaming_hours_per_week. If it shows:
+       </p>
+       <ul>
+        <li><b>Positive correlations with academic scores:</b> gaming might not hurt performance, or might even help</li>
+<li><b>Negative correlations with academic scores:</b> excessive gaming might interfere with study time</li>
+<li><b>Near-zero correlations:</b> gaming time might not directly affect performance — other factors matter more</li>
+       </ul>
+       <p>
+        <b>Sleep and Physical Activity:</b> These health-related variables likely show interesting patterns. For example:
+       </p>
+       <ul>
+         <li>Sleep might positively correlate with academic performance (well-rested students perform better)</li>
+<li>Gaming hours might negatively correlate with sleep or physical activity (more screen time = less time for other activities)</li>
+
+       </ul>
+       <p>
+        <b>The Diagonal Line:</b> Notice that the diagonal from top-left to bottom-right shows perfect correlation (1.00) in every cell. This makes sense — each variable perfectly correlates with itself! We can ignore this diagonal when looking for insights.
+       </p>
+
+       <p>
+        <b style="color: rgb(49, 176, 134);font-size: 1.5rem;">Investigation 7: Introducing Subplots — Seeing Multiple Views at Once</b>
+<br>So far, we've created one visualization at a time. But sometimes we want to compare several related visualizations side by side. That's where <b>subplots</b> come in.
+<br><b style="color: blueviolet;">Subplots</b> let us create multiple charts in a single figure, arranged in rows and columns. This is incredibly useful for comparing different aspects of data or telling a complete story in one image.
+<br><b style="color: red;">Why Use Subplots?</b>
+
+       </p>
+       <ul>
+        <li><b>Compare related questions:</b> See gaming hours vs different academic subjects side by side</li>
+<li><b>Show before and after:</b> Display multiple perspectives on the same data</li>
+<li><b>Tell a complete story:</b> Present a comprehensive analysis in one organized figure</li>
+<li><b>Save space:</b> Multiple insights in one place instead of scrolling through many separate charts</li>
+       </ul>
+
+       <br><p>
+         <b style="color: rgb(167, 46, 185);">The Subplot Approach</b>
+        <br>Matplotlib.pyplot provides <b style="color: blueviolet;">subplot()</b> to create a grid of charts. We specify:
+       </p>
+       <ul style="font-style: 600;">
+                <li><b>Number of rows</b></li>
+<li><b>Number of columns</b></li>
+<li><b>Which position we're filling</b></li>
+
+       </ul>
+       <p>
+        <b style="color: rgb(43, 177, 43)"><u><i>Syntax:</i></u></b>
+<br>plt.subplot(rows, columns, position)
+<br>We will also use a few additional Matplotlib functions to control the figure size and layout.
+
+       </p>
+       <ul>
+        <li>
+                <b style="color: blueviolet;">figure():</b> A function in the Matplotlib library that creates a new figure, which serves as the main container for all subplots.
+<br><b style="color: rgb(43, 177, 43)"><u><i>Syntax:</i></u></b>
+<br>plt.figure(figsize=None)
+<ul>
+        <li>figsize (optional): Specifies the width and height of the figure in inches.</li>
+</ul>
+        </li>
+<li>
+        <b style="color: blueviolet;">tight_layout():</b> A function from the Matplotlib library that automatically adjusts spacing between subplots to prevent overlapping titles, labels, and tick marks.
+<br><b style="color: rgb(43, 177, 43)"><u><i>Syntax:</i></u></b>
+<br>plt.tight_layout()
+</li>
+
+       </ul>
+
+       <p>
+        Let's create a 2x2 grid showing four different relationships with gaming hours.
+        <br><img width="70%" src="./images/Image_24.png" alt="">
+       </p>
+       <p>
+        <b style="color: rgb(218, 7, 7);font-size: 1.5rem;">What this code does:</b>
+       </p>
+       <ul>
+         <li><b>plt.figure(figsize=(14, 10))</b> creates a large canvas to hold all four subplots.</li>
+<li>Each <b>plt.subplot(2, 2, position)</b> creates a space in the 2×2 grid and activates it.</li>
+<li>Position numbers go left-to-right, top-to-bottom: 1=top-left, 2=top-right, 3=bottom-left, 4=bottom-right.</li>
+<li>After calling <b>plt.subplot()</b>, any plotting commands (like sns.regplot()) draw in that specific subplot.</li>
+<li>We create four different regression plots, each examining gaming hours against a different outcome.</li>
+<li><b>plt.tight_layout()</b> automatically adjusts spacing between subplots so labels and titles don't overlap.</li>
+<li><b>plt.show()</b> displays all four subplots together in one organized figure.</li>
+       </ul>
+
+       <p>
+        <b>Output:</b>
+        <br><img width="70%" src="./images/Image_25.png" alt="">
+       </p>
+
+       <p>
+        <br><b style="color: rgb(167, 46, 185);"><u>Key Insights from the Visualization</u></b>
+<br><b>Comparing Trend Lines:</b>
+<br>By seeing all four relationships at once, we can immediately compare:
+
+       </p>
+       <ul>
+         <li>Which academic area has the strongest relationship with gaming hours?</li>
+<li>Are the trends all negative, all positive, or mixed?</li>
+<li>Which outcome seems most affected by the amount of gaming time?</li>
+
+       </ul>
+
+       <br><p>
+        <b>Seeing Patterns Across Domains:</b>
+<br>If all four trend lines slope downward, it suggests gaming hours negatively affect all areas equally. If some slope up and others down, different skills respond differently to gaming. If they're all relatively flat, gaming hours might not be the key factor determining these outcomes.
+<br><br><b>Telling a Complete Story:</b>
+<br>Instead of presenting four separate charts one after another, we can show the complete picture at once. This helps viewers see the big picture: "Here's how gaming affects multiple aspects of student life."
+<br><br><b style="color: rgb(49, 176, 134);font-size: 1.5rem;">What We've Learned About Gaming and Student Life</b>
+<br>Beyond mastering visualization tools, we've discovered important insights about how gaming fits into a balanced, healthy life:
+<br>Key Findings
+
+       </p>
+       <ol style="font-size: 1.5rem;">
+        <li><b>Gaming preferences vary, but not drastically, with age</b> — interests are diverse and personal, not just age-determined</li>
+
+
+<li><b>The relationship between gaming and academics is complex</b> — it's not simply "more gaming = worse grades"</li>
+
+
+<li><b>Different game genres may exercise different cognitive skills</b> — Strategy and Puzzle games align with problem-solving, but Action games have their own benefits</li>
+
+
+<li><b>Multiplayer gaming can support social skills</b> — challenging the stereotype that gaming is isolating</li>
+
+
+<li><b>Everything is connected</b> — gaming, sleep, physical activity, and academic performance all influence each other</li>
+
+
+<li><b>There's wide variation within every age group</b> — what's "normal" for one student might not be normal for another</li>
+       </ol>
+       <p>
+        <b style="color: rgb(167, 46, 185);"><u>The Big Takeaway</u></b>
+       </p>
+
+       <p>
+         <b>Balance matters more than blanket rules</b>. Gaming isn't automatically good or bad — what matters is:
+       </p>
+       <ul>
+        <li><b>What</b> you play (does it challenge you in positive ways?)</li>
+<li><b>How much</b> you play (does it leave time for sleep, exercise, friends, and learning?)</li>
+<li><b>How</b> you play (solo vs. social, passive vs. active engagement)</li>
+<li><b>How it fits</b> into the rest of your life</li>
+       </ul>
+
+       <p>
+        Data helps us move beyond stereotypes and make informed decisions about our own habits.
+       </p>
+
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+<script>
+        // Example error message that looks like HTML
+        const errorMessage = "<actual error message>";
+
+        // Correct way: use textContent to avoid HTML parsing
+        document.getElementById("errorBox").textContent = errorMessage;
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
